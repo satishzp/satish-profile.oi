@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Satishkumar | Mechanical Engineer Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#03010a;
+  --surface:#0c0820;
+  --card:#100d24;
+  --accent:#7c3aed;
+  --accent2:#06b6d4;
+  --accent3:#f59e0b;
+  --neon:#a78bfa;
+  --pink:#ec4899;
+  --green:#10b981;
+  --text:#e2e8f0;
+  --muted:#64748b;
+  --border:rgba(124,58,237,0.2);
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;}
+
+/* CUSTOM CURSOR */
+.cursor{width:12px;height:12px;background:var(--accent);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transition:transform 0.1s;mix-blend-mode:screen;}
+.cursor-trail{width:36px;height:36px;border:1.5px solid rgba(124,58,237,0.5);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transition:all 0.18s ease;mix-blend-mode:screen;}
+
+/* THREE.JS CANVAS */
+#bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:#03010a;}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:4px;}
+
+/* ── NAVBAR ── */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.2rem 0;transition:all 0.4s;}
+.navbar.scrolled{background:rgba(3,1,10,0.9);backdrop-filter:blur(20px);padding:0.8rem 0;border-bottom:1px solid var(--border);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto;padding:0 2rem;}
+.logo{font-family:'Orbitron',monospace;font-size:1.3rem;font-weight:900;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:2px;text-decoration:none;}
+.nav-links{display:flex;align-items:center;gap:2rem;list-style:none;}
+.nav-links a{color:rgba(226,232,240,0.6);text-decoration:none;font-size:0.85rem;font-weight:500;letter-spacing:0.5px;transition:color 0.2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1.5px;background:var(--accent);transition:width 0.3s;}
+.nav-links a:hover{color:var(--neon);}
+.nav-links a:hover::after{width:100%;}
+.nav-hire{background:linear-gradient(135deg,var(--accent),var(--pink));color:#fff !important;padding:8px 20px;border-radius:100px;font-weight:600 !important;font-size:0.82rem !important;}
+.nav-hire::after{display:none !important;}
+.nav-hire:hover{opacity:0.85;transform:translateY(-1px);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1001;}
+.hamburger span{display:block;width:24px;height:2px;background:var(--text);border-radius:2px;transition:all 0.3s;}
+@media(max-width:768px){
+  .nav-links{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(3,1,10,0.98);flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;}
+  .nav-links.open{display:flex;}
+  .hamburger{display:flex;}
+}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;z-index:1;padding-top:80px;}
+.hero-inner{max-width:1200px;margin:0 auto;padding:0 2rem;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(124,58,237,0.1);border:1px solid rgba(124,58,237,0.3);color:var(--neon);padding:6px 18px;border-radius:100px;font-size:0.78rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:1.5rem;animation:fadeUp 0.8s ease both;}
+.hero-tag .dot{width:7px;height:7px;background:var(--green);border-radius:50%;animation:blink 1.5s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+.hero h1{font-family:'Orbitron',monospace;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:900;line-height:1.1;letter-spacing:-0.5px;animation:fadeUp 0.9s 0.1s ease both;}
+.hero h1 .line1{display:block;color:var(--text);}
+.hero h1 .line2{display:block;background:linear-gradient(135deg,var(--accent),var(--accent2),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero-sub{font-size:1rem;color:var(--muted);margin:1.5rem 0 2rem;line-height:1.8;max-width:480px;animation:fadeUp 1s 0.2s ease both;}
+.hero-sub strong{color:var(--accent2);}
+.hero-pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:2rem;animation:fadeUp 1s 0.3s ease both;}
+.pill{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:rgba(226,232,240,0.7);padding:6px 14px;border-radius:8px;font-size:0.8rem;font-weight:500;}
+.pill i{color:var(--accent2);}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;animation:fadeUp 1s 0.4s ease both;}
+.btn-glow{background:linear-gradient(135deg,var(--accent),var(--pink));color:#fff;border:none;padding:14px 32px;border-radius:10px;font-weight:700;font-size:0.9rem;display:inline-flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer;transition:all 0.3s;box-shadow:0 0 30px rgba(124,58,237,0.4);}
+.btn-glow:hover{transform:translateY(-3px);box-shadow:0 0 50px rgba(124,58,237,0.6);color:#fff;}
+.btn-ghost{background:transparent;color:var(--text);border:1.5px solid rgba(255,255,255,0.15);padding:14px 32px;border-radius:10px;font-weight:600;font-size:0.9rem;display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:all 0.3s;}
+.btn-ghost:hover{border-color:var(--accent);color:var(--neon);transform:translateY(-2px);}
+
+/* 3D HERO VISUAL */
+.hero-visual{position:relative;display:flex;align-items:center;justify-content:center;}
+.avatar-3d{width:320px;height:320px;border-radius:30px;background:linear-gradient(135deg,rgba(124,58,237,0.15),rgba(6,182,212,0.1));border:1px solid rgba(124,58,237,0.3);display:flex;align-items:center;justify-content:center;position:relative;transform-style:preserve-3d;animation:float3d 6s ease-in-out infinite;}
+@keyframes float3d{0%,100%{transform:translateY(0) rotateX(5deg) rotateY(-5deg);}50%{transform:translateY(-20px) rotateX(-5deg) rotateY(5deg);}}
+.avatar-3d::before{content:'';position:absolute;inset:-2px;border-radius:32px;background:linear-gradient(135deg,var(--accent),var(--accent2),var(--pink),var(--accent));z-index:-1;animation:rotateBorder 4s linear infinite;}
+@keyframes rotateBorder{0%{filter:hue-rotate(0deg);}100%{filter:hue-rotate(360deg);}}
+.avatar-inner{font-family:'Orbitron',monospace;font-size:5rem;font-weight:900;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero-stats{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);display:flex;gap:1px;background:rgba(124,58,237,0.2);border-radius:14px;overflow:hidden;border:1px solid var(--border);backdrop-filter:blur(10px);}
+.hstat{padding:14px 24px;text-align:center;background:rgba(12,8,32,0.8);}
+.hstat:not(:last-child){border-right:1px solid var(--border);}
+.hstat-num{font-family:'Orbitron',monospace;font-size:1.3rem;font-weight:900;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hstat-lab{font-size:0.7rem;color:var(--muted);margin-top:2px;font-weight:500;}
+
+/* ORBIT RINGS */
+.orbit-ring{position:absolute;border-radius:50%;border:1px solid rgba(124,58,237,0.15);animation:spin linear infinite;}
+.orbit-ring.r1{width:420px;height:420px;animation-duration:20s;}
+.orbit-ring.r2{width:530px;height:530px;animation-duration:30s;border-style:dashed;animation-direction:reverse;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.orbit-dot{position:absolute;width:8px;height:8px;background:var(--accent2);border-radius:50%;top:0;left:50%;transform:translateX(-50%);box-shadow:0 0 10px var(--accent2);}
+
+/* ── SECTIONS ── */
+section{position:relative;z-index:1;padding:100px 0;}
+.container{max-width:1200px;margin:0 auto;padding:0 2rem;}
+.sec-eye{display:inline-flex;align-items:center;gap:8px;color:var(--accent2);font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:0.75rem;}
+.sec-title{font-family:'Orbitron',monospace;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;letter-spacing:-0.5px;color:var(--text);}
+.sec-title span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.sec-line{width:60px;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:2px;margin:1rem 0 1.5rem;}
+
+/* GLASS CARD */
+.glass{background:rgba(16,13,36,0.7);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:20px;}
+.glass:hover{border-color:rgba(124,58,237,0.4);}
+
+/* ── ABOUT ── */
+#about{background:transparent;}
+.about-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:4rem;align-items:center;}
+.about-info-list{display:flex;flex-direction:column;gap:0;}
+.info-item{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.05);}
+.info-item:last-child{border-bottom:none;}
+.info-icon{width:36px;height:36px;border-radius:9px;background:rgba(124,58,237,0.12);display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:1rem;flex-shrink:0;}
+.info-key{font-size:0.75rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:0.5px;}
+.info-val{font-size:0.9rem;color:var(--text);font-weight:500;margin-top:2px;}
+.competency-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:1.5rem;}
+.comp-card{padding:1.2rem;border-radius:14px;background:rgba(124,58,237,0.06);border:1px solid rgba(124,58,237,0.15);transition:all 0.3s;cursor:default;}
+.comp-card:hover{background:rgba(124,58,237,0.12);border-color:var(--accent);transform:translateY(-3px);}
+.comp-card i{font-size:1.5rem;color:var(--accent2);margin-bottom:8px;}
+.comp-card h6{font-size:0.85rem;font-weight:700;color:var(--text);margin-bottom:4px;}
+.comp-card p{font-size:0.76rem;color:var(--muted);}
+
+/* ── SKILLS ── */
+#skills{background:rgba(6,182,212,0.02);}
+.skills-wrapper{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.skill-group{padding:1.8rem;border-radius:18px;}
+.skill-group-title{display:flex;align-items:center;gap:10px;font-size:0.8rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent2);margin-bottom:1.2rem;}
+.skill-grid{display:flex;flex-wrap:wrap;gap:8px;}
+.stag{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;font-size:0.8rem;font-weight:600;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);color:rgba(226,232,240,0.8);transition:all 0.25s;cursor:default;}
+.stag:hover{background:rgba(124,58,237,0.15);border-color:var(--accent);color:var(--neon);transform:scale(1.04);}
+.stag i{color:var(--accent2);font-size:0.9rem;}
+
+/* ── EDUCATION ── */
+.edu-timeline{position:relative;padding-left:2rem;}
+.edu-timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--accent),var(--accent2),transparent);}
+.edu-item{position:relative;padding:0 0 2.5rem 2rem;}
+.edu-dot{position:absolute;left:-2.45rem;top:0.3rem;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);box-shadow:0 0 15px var(--accent);}
+.edu-year{display:inline-block;background:rgba(124,58,237,0.15);color:var(--neon);font-size:0.72rem;font-weight:700;padding:3px 12px;border-radius:100px;margin-bottom:0.6rem;border:1px solid rgba(124,58,237,0.3);}
+.edu-item h4{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:4px;}
+.edu-item .inst{color:var(--accent2);font-size:0.88rem;font-weight:600;}
+.edu-item .detail{color:var(--muted);font-size:0.82rem;margin-top:6px;line-height:1.6;}
+
+/* ── PROJECTS ── */
+#projects{background:rgba(124,58,237,0.02);}
+.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;}
+.proj-card{border-radius:20px;overflow:hidden;transition:all 0.4s;position:relative;cursor:pointer;}
+.proj-card:hover{transform:translateY(-8px) scale(1.01);box-shadow:0 30px 80px rgba(124,58,237,0.25);}
+.proj-thumb{height:200px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.proj-thumb-bg{position:absolute;inset:0;}
+.proj-thumb canvas{position:absolute;inset:0;}
+.proj-num{position:absolute;top:16px;left:20px;font-family:'Orbitron',monospace;font-size:0.7rem;font-weight:700;color:rgba(255,255,255,0.3);letter-spacing:2px;}
+.proj-badge{position:absolute;top:14px;right:16px;background:rgba(124,58,237,0.8);backdrop-filter:blur(10px);color:#fff;font-size:0.68rem;font-weight:700;padding:4px 12px;border-radius:100px;letter-spacing:0.5px;border:1px solid rgba(167,139,250,0.3);}
+.proj-icon-big{font-size:4rem;color:rgba(255,255,255,0.15);z-index:1;}
+.proj-glow{position:absolute;inset:0;background:radial-gradient(circle at center,rgba(124,58,237,0.3),transparent 70%);z-index:0;}
+.proj-body{padding:1.5rem;}
+.proj-body h5{font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:700;color:var(--text);margin-bottom:0.5rem;}
+.proj-body p{color:var(--muted);font-size:0.83rem;line-height:1.7;margin-bottom:1rem;}
+.proj-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1rem;}
+.ptag{font-size:0.7rem;font-weight:700;padding:3px 10px;border-radius:6px;background:rgba(6,182,212,0.1);color:var(--accent2);border:1px solid rgba(6,182,212,0.2);}
+.proj-links{display:flex;gap:8px;}
+.btn-sm-code{flex:1;padding:9px;border-radius:8px;font-size:0.8rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;transition:all 0.25s;background:rgba(255,255,255,0.05);color:var(--text);border:1px solid rgba(255,255,255,0.1);}
+.btn-sm-code:hover{background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.2);}
+.btn-sm-live{flex:1;padding:9px;border-radius:8px;font-size:0.8rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;transition:all 0.25s;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;}
+.btn-sm-live:hover{opacity:0.85;transform:translateY(-1px);color:#fff;}
+
+/* ── AI ASSISTANT ── */
+#ai-section{background:transparent;}
+.ai-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;}
+.ai-chat-box{border-radius:20px;padding:1.5rem;min-height:400px;display:flex;flex-direction:column;}
+.chat-header{display:flex;align-items:center;gap:10px;padding-bottom:1rem;border-bottom:1px solid var(--border);margin-bottom:1rem;}
+.ai-avatar-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:1rem;color:#fff;box-shadow:0 0 20px rgba(124,58,237,0.5);}
+.chat-header-info h6{font-size:0.88rem;font-weight:700;color:var(--text);margin:0;}
+.chat-header-info p{font-size:0.72rem;color:var(--green);margin:0;display:flex;align-items:center;gap:4px;}
+.chat-header-info p::before{content:'';width:6px;height:6px;background:var(--green);border-radius:50%;display:inline-block;}
+.chat-msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px;max-height:240px;padding-right:4px;}
+.chat-msgs::-webkit-scrollbar{width:3px;}
+.chat-msgs::-webkit-scrollbar-thumb{background:var(--accent);}
+.msg{max-width:80%;padding:10px 14px;border-radius:14px;font-size:0.83rem;line-height:1.6;}
+.msg.bot{background:rgba(124,58,237,0.12);border:1px solid rgba(124,58,237,0.2);color:var(--text);border-radius:14px 14px 14px 4px;align-self:flex-start;}
+.msg.user{background:linear-gradient(135deg,rgba(124,58,237,0.4),rgba(6,182,212,0.3));color:#fff;border-radius:14px 14px 4px 14px;align-self:flex-end;}
+.msg.loading{color:var(--muted);font-style:italic;}
+.chat-input-row{display:flex;gap:8px;margin-top:1rem;}
+.chat-input{flex:1;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--text);font-size:0.85rem;outline:none;font-family:'Inter',sans-serif;transition:border-color 0.2s;}
+.chat-input:focus{border-color:var(--accent);}
+.chat-send{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;border-radius:10px;padding:10px 18px;cursor:pointer;font-size:1rem;transition:all 0.2s;display:flex;align-items:center;}
+.chat-send:hover{opacity:0.85;transform:scale(1.05);}
+.chat-send:disabled{opacity:0.5;cursor:not-allowed;}
+.quick-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:0.75rem;}
+.qbtn{background:rgba(6,182,212,0.08);border:1px solid rgba(6,182,212,0.2);color:var(--accent2);padding:5px 12px;border-radius:100px;font-size:0.72rem;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.qbtn:hover{background:rgba(6,182,212,0.2);}
+
+/* ── CONTACT ── */
+#contact{background:rgba(6,182,212,0.02);}
+.contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
+.contact-card{padding:1.5rem;border-radius:16px;text-align:center;transition:all 0.3s;position:relative;overflow:hidden;}
+.contact-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--accent),var(--accent2));opacity:0;transition:opacity 0.3s;z-index:0;}
+.contact-card:hover::before{opacity:0.06;}
+.contact-card:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(124,58,237,0.2);}
+.contact-card>*{position:relative;z-index:1;}
+.c-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.3rem;background:rgba(124,58,237,0.12);color:var(--accent);border:1px solid rgba(124,58,237,0.2);}
+.contact-card h6{font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:700;margin-bottom:0.4rem;}
+.contact-card p{font-size:0.88rem;color:var(--text);font-weight:500;margin:0;word-break:break-all;}
+.contact-form{margin-top:3rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+.inp{width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:13px 16px;color:var(--text);font-size:0.88rem;font-family:'Inter',sans-serif;outline:none;transition:border-color 0.2s;}
+.inp:focus{border-color:var(--accent);}
+.inp::placeholder{color:var(--muted);}
+textarea.inp{resize:vertical;min-height:120px;}
+
+/* ── FOOTER ── */
+footer{position:relative;z-index:1;background:rgba(3,1,10,0.95);border-top:1px solid var(--border);padding:2.5rem 0;}
+.footer-inner{max-width:1200px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.footer-logo{font-family:'Orbitron',monospace;font-size:1.1rem;font-weight:900;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.footer-links{display:flex;gap:1.5rem;}
+.footer-links a{color:var(--muted);font-size:0.85rem;text-decoration:none;transition:color 0.2s;}
+.footer-links a:hover{color:var(--neon);}
+.footer-copy{color:var(--muted);font-size:0.8rem;}
+
+/* SCROLL TOP */
+.scroll-top{position:fixed;bottom:2rem;right:2rem;width:44px;height:44px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:12px;color:#fff;font-size:1.1rem;cursor:pointer;z-index:500;display:none;align-items:center;justify-content:center;transition:all 0.3s;box-shadow:0 4px 20px rgba(124,58,237,0.5);}
+.scroll-top:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(124,58,237,0.7);}
+.scroll-top.show{display:flex;}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+.reveal{opacity:0;transform:translateY(40px);transition:all 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* NEON DIVIDER */
+.neon-divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),var(--pink),transparent);margin:0;opacity:0.4;}
+
+/* TILT effect via JS */
+.tilt-card{transform-style:preserve-3d;transition:transform 0.3s;}
+
+/* RESPONSIVE */
+@media(max-width:992px){
+  .hero-inner{grid-template-columns:1fr;text-align:center;}
+  .hero-pills,.hero-btns{justify-content:center;}
+  .hero-sub{margin:1.5rem auto 2rem;}
+  .about-grid{grid-template-columns:1fr;}
+  .skills-wrapper{grid-template-columns:1fr 1fr;}
+  .projects-grid{grid-template-columns:1fr;}
+  .ai-wrapper{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:repeat(2,1fr);}
+  .form-row{grid-template-columns:1fr;}
+  .hero-visual{order:-1;}
+}
+@media(max-width:576px){
+  .skills-wrapper{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr 1fr;}
+  .hero-stats{flex-direction:column;bottom:-60px;}
+}
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<!-- Three.js BG Canvas -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a class="logo" href="#">SK.dev</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#ai-section">AI Chat</a></li>
+      <li><a href="#contact" class="nav-hire">Hire Me</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-tag"><span class="dot"></span> Open to Opportunities</div>
+      <h1><span class="line1">SATISHKUMAR</span><span class="line2">MECHANICAL<br>ENGINEER</span></h1>
+      <p class="hero-sub">BE graduate from <strong>Impact College of Engineering</strong>, affiliated to <strong>VTU Belagavi</strong>. Based in <strong>Bidar, Karnataka</strong>. Passionate about mechanical design, manufacturing &amp; innovation.</p>
+      <div class="hero-pills">
+        <div class="pill"><i class="bi bi-geo-alt-fill"></i> Bidar, Karnataka</div>
+        <div class="pill"><i class="bi bi-mortarboard-fill"></i> BE Mechanical – VTU</div>
+        <div class="pill"><i class="bi bi-building"></i> Impact College</div>
+        <div class="pill"><i class="bi bi-grid-3x3-gap-fill"></i> 4 Projects</div>
+      </div>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-glow"><i class="bi bi-grid-fill"></i> View Projects</a>
+        <a href="#contact" class="btn-ghost"><i class="bi bi-send-fill"></i> Contact Me</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="orbit-ring r1"><div class="orbit-dot"></div></div>
+      <div class="orbit-ring r2"></div>
+      <div class="avatar-3d">
+        <div class="avatar-inner">SK</div>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><div class="hstat-num">4+</div><div class="hstat-lab">Projects</div></div>
+        <div class="hstat"><div class="hstat-num">VTU</div><div class="hstat-lab">University</div></div>
+        <div class="hstat"><div class="hstat-num">BE</div><div class="hstat-lab">Degree</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="sec-eye"><i class="bi bi-person-circle"></i> About Me</div>
+        <h2 class="sec-title">Who I <span>Am</span></h2>
+        <div class="sec-line"></div>
+        <p style="color:var(--muted);line-height:1.9;margin-bottom:1.5rem;font-size:0.95rem;">I'm <strong style="color:var(--text);">Satishkumar</strong>, a Mechanical Engineering graduate from <strong style="color:var(--accent2);">Impact College of Engineering &amp; Management</strong>, Bidar — affiliated to Visvesvaraya Technological University (VTU). I bring a strong foundation in machine design, thermodynamics, fluid mechanics, and manufacturing processes.</p>
+        <div class="glass" style="padding:1.5rem;border-radius:16px;">
+          <div class="about-info-list">
+            <div class="info-item">
+              <div class="info-icon"><i class="bi bi-person-fill"></i></div>
+              <div><div class="info-key">Full Name</div><div class="info-val">Satishkumar</div></div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon"><i class="bi bi-geo-alt-fill"></i></div>
+              <div><div class="info-key">Location</div><div class="info-val">Bidar, Karnataka, India</div></div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon"><i class="bi bi-mortarboard-fill"></i></div>
+              <div><div class="info-key">Degree</div><div class="info-val">Bachelor of Engineering — Mechanical</div></div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon"><i class="bi bi-building-fill"></i></div>
+              <div><div class="info-key">College</div><div class="info-val">Impact College of Engineering &amp; Management</div></div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon"><i class="bi bi-award-fill"></i></div>
+              <div><div class="info-key">University</div><div class="info-val">VTU Belagavi</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <h3 style="font-family:'Space Grotesk';font-weight:700;font-size:1.1rem;margin-bottom:1rem;color:var(--text);">Core Competencies</h3>
+        <div class="competency-grid">
+          <div class="comp-card glass tilt-card">
+            <i class="bi bi-gear-wide-connected"></i>
+            <h6>Machine Design</h6>
+            <p>Stress analysis, tolerances &amp; fits, shaft &amp; bearing design</p>
+          </div>
+          <div class="comp-card glass tilt-card">
+            <i class="bi bi-thermometer-half"></i>
+            <h6>Thermodynamics</h6>
+            <p>Heat transfer, cycles, energy systems &amp; HVAC principles</p>
+          </div>
+          <div class="comp-card glass tilt-card">
+            <i class="bi bi-droplet-half"></i>
+            <h6>Fluid Mechanics</h6>
+            <p>Flow analysis, pipe networks, pumps &amp; turbines</p>
+          </div>
+          <div class="comp-card glass tilt-card">
+            <i class="bi bi-cpu-fill"></i>
+            <h6>Manufacturing</h6>
+            <p>CNC machining, casting, welding &amp; production planning</p>
+          </div>
+          <div class="comp-card glass tilt-card">
+            <i class="bi bi-box"></i>
+            <h6>CAD Modelling</h6>
+            <p>SolidWorks, AutoCAD, CATIA 3D designs &amp; drawings</p>
+          </div>
+          <div class="comp-card glass tilt-card">
+            <i class="bi bi-bar-chart-line-fill"></i>
+            <h6>FEM Analysis</h6>
+            <p>ANSYS structural &amp; thermal simulations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="sec-eye justify-content-center" style="justify-content:center;"><i class="bi bi-lightning-fill"></i> Technical Skills</div>
+      <h2 class="sec-title">My <span>Expertise</span></h2>
+      <div class="sec-line mx-auto"></div>
+    </div>
+    <div class="skills-wrapper reveal">
+      <div class="glass skill-group">
+        <div class="skill-group-title"><i class="bi bi-box" style="color:var(--accent);font-size:1rem;"></i> CAD / CAE Software</div>
+        <div class="skill-grid">
+          <span class="stag"><i class="bi bi-box"></i>AutoCAD</span>
+          <span class="stag"><i class="bi bi-box"></i>SolidWorks</span>
+          <span class="stag"><i class="bi bi-box"></i>CATIA V5</span>
+          <span class="stag"><i class="bi bi-box"></i>ANSYS</span>
+          <span class="stag"><i class="bi bi-box"></i>NX CAD</span>
+          <span class="stag"><i class="bi bi-box"></i>Pro/E Creo</span>
+        </div>
+      </div>
+      <div class="glass skill-group">
+        <div class="skill-group-title"><i class="bi bi-gear" style="color:var(--accent);font-size:1rem;"></i> Engineering Domains</div>
+        <div class="skill-grid">
+          <span class="stag"><i class="bi bi-wrench"></i>Machine Design</span>
+          <span class="stag"><i class="bi bi-thermometer"></i>Thermodynamics</span>
+          <span class="stag"><i class="bi bi-droplet"></i>Fluid Mechanics</span>
+          <span class="stag"><i class="bi bi-tools"></i>Manufacturing</span>
+          <span class="stag"><i class="bi bi-bar-chart"></i>FEM / FEA</span>
+          <span class="stag"><i class="bi bi-graph-up"></i>Kinematics</span>
+        </div>
+      </div>
+      <div class="glass skill-group">
+        <div class="skill-group-title"><i class="bi bi-person-badge" style="color:var(--accent);font-size:1rem;"></i> Professional Skills</div>
+        <div class="skill-grid">
+          <span class="stag"><i class="bi bi-people"></i>Team Collaboration</span>
+          <span class="stag"><i class="bi bi-diagram-3"></i>Problem Solving</span>
+          <span class="stag"><i class="bi bi-file-text"></i>Technical Reports</span>
+          <span class="stag"><i class="bi bi-clock"></i>Time Management</span>
+          <span class="stag"><i class="bi bi-microsoft"></i>MS Office</span>
+          <span class="stag"><i class="bi bi-translate"></i>Bilingual</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="sec-eye" style="justify-content:center;"><i class="bi bi-book-fill"></i> Education</div>
+      <h2 class="sec-title">Academic <span>Journey</span></h2>
+      <div class="sec-line mx-auto"></div>
+    </div>
+    <div class="row justify-content-center reveal" style="display:flex;justify-content:center;">
+      <div style="max-width:650px;width:100%;">
+        <div class="edu-timeline">
+          <div class="edu-item">
+            <div class="edu-dot"></div>
+            <span class="edu-year">2021 – 2025</span>
+            <div class="glass" style="padding:1.5rem;border-radius:16px;margin-top:0.5rem;">
+              <h4>Bachelor of Engineering — Mechanical</h4>
+              <div class="inst">Impact College of Engineering &amp; Management</div>
+              <div class="detail"><i class="bi bi-award me-1"></i> Visvesvaraya Technological University (VTU), Belagavi<br><i class="bi bi-geo-alt me-1"></i> Bidar, Karnataka, India<br><i class="bi bi-cpu me-1"></i> Machine Design · Manufacturing · Thermodynamics · FEA</div>
+            </div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-dot" style="background:var(--accent2);box-shadow:0 0 15px var(--accent2);"></div>
+            <span class="edu-year" style="background:rgba(6,182,212,0.12);color:var(--accent2);border-color:rgba(6,182,212,0.3);">2018 – 2020</span>
+            <div class="glass" style="padding:1.5rem;border-radius:16px;margin-top:0.5rem;">
+              <h4>Diploma in Mechanical Engineering</h4>
+              <div class="inst" style="color:var(--accent2);">Karnataka Pre-University Board</div>
+              <div class="detail"><i class="bi bi-geo-alt me-1"></i> Bidar, Karnataka<br><i class="bi bi-star me-1"></i> Physics · Chemistry · Mathematics · Mechanical</div>
+            </div>
+          </div>
+          <div class="edu-item" style="padding-bottom:0;">
+            <div class="edu-dot" style="background:var(--pink);box-shadow:0 0 15px var(--pink);"></div>
+            <span class="edu-year" style="background:rgba(236,72,153,0.12);color:var(--pink);border-color:rgba(236,72,153,0.3);">up to 2018</span>
+            <div class="glass" style="padding:1.5rem;border-radius:16px;margin-top:0.5rem;">
+              <h4>SSLC — Secondary School</h4>
+              <div class="inst" style="color:var(--pink);">Karnataka State Board</div>
+              <div class="detail"><i class="bi bi-geo-alt me-1"></i> Bidar, Karnataka</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="sec-eye" style="justify-content:center;"><i class="bi bi-grid-fill"></i> Portfolio</div>
+      <h2 class="sec-title">Engineering <span>Projects</span></h2>
+      <div class="sec-line mx-auto"></div>
+      <p style="color:var(--muted);max-width:480px;margin:0 auto;font-size:0.9rem;">4 hands-on mechanical engineering projects with source code &amp; live demos.</p>
+    </div>
+    <div class="projects-grid reveal">
+
+      <div class="proj-card glass tilt-card">
+        <div class="proj-thumb">
+          <div class="proj-thumb-bg" style="background:linear-gradient(135deg,#1a0533,#3b0764,#7c3aed44);"></div>
+          <div class="proj-glow"></div>
+          <i class="bi bi-gear-wide-connected proj-icon-big"></i>
+          <span class="proj-num">PROJECT 01</span>
+          <span class="proj-badge">Design</span>
+        </div>
+        <div class="proj-body">
+          <h5>Project e-commerce website — satishkumar</h5>
+          <p>Stay ahead of trends with the latest fashion, electronics, and lifestyle products at affordable prices.</p>
+          <div class="proj-tags">
+            <span class="ptag">SolidWorks</span><span class="ptag">FEA</span><span class="ptag">AutoCAD</span>
+          </div>
+          <div class="proj-links">
+            <a href="https://github.com/satishzp/E-commerce.git" class="btn-sm-code" target="_blank"><i class="bi bi-github"></i> Source Code</a>
+            <a href="https://satishzp.github.io/E-commerce/" class="btn-sm-live" target="_blank"><i class="bi bi-box-arrow-up-right"></i> Live Demo</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card glass tilt-card">
+        <div class="proj-thumb">
+          <div class="proj-thumb-bg" style="background:linear-gradient(135deg,#00204a,#005792,#06b6d444);"></div>
+          <div class="proj-glow" style="background:radial-gradient(circle at center,rgba(6,182,212,0.3),transparent 70%);"></div>
+          <i class="bi bi-thermometer-half proj-icon-big"></i>
+          <span class="proj-num">PROJECT 02</span>
+          <span class="proj-badge" style="background:rgba(6,182,212,0.8);">Thermal Analysis</span>
+        </div>
+        <div class="proj-body">
+          <h5>Project whether — satishkumar</h5>
+          <p>Describe your thermal or simulation-based project here. Highlight the engineering challenge, your methodology, and what results you obtained.</p>
+          <div class="proj-tags">
+            <span class="ptag">ANSYS</span><span class="ptag">Thermal</span><span class="ptag">CFD</span>
+          </div>
+          <div class="proj-links">
+            <a href="https://github.com/satishzp/whether.git" class="btn-sm-code" target="_blank"><i class="bi bi-github"></i> Source Code</a>
+            <a href="https://whether-5qyv.vercel.app/" class="btn-sm-live" target="_blank"><i class="bi bi-box-arrow-up-right"></i> Live Demo</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card glass tilt-card">
+        <div class="proj-thumb">
+          <div class="proj-thumb-bg" style="background:linear-gradient(135deg,#052e16,#166534,#10b98144);"></div>
+          <div class="proj-glow" style="background:radial-gradient(circle at center,rgba(16,185,129,0.3),transparent 70%);"></div>
+          <i class="bi bi-tools proj-icon-big"></i>
+          <span class="proj-num">PROJECT 03</span>
+          <span class="proj-badge" style="background:rgba(16,185,129,0.8);">Manufacturing</span>
+        </div>
+        <div class="proj-body">
+          <h5>Project University webiste — Satishkumar</h5>
+          <p>Empowering students through quality education, research, and innovation to build successful careers and contribute to society</p>
+          <div class="proj-tags">
+            <span class="ptag">CNC</span><span class="ptag">Machining</span><span class="ptag">CAM</span>
+          </div>
+          <div class="proj-links">
+            <a href="https://github.com/satishzp/university.git" class="btn-sm-code" target="_blank"><i class="bi bi-github"></i> Source Code</a>
+            <a href="https://satishzp.github.io/university/" class="btn-sm-live" target="_blank"><i class="bi bi-box-arrow-up-right"></i> Live Demo</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card glass tilt-card">
+        <div class="proj-thumb">
+          <div class="proj-thumb-bg" style="background:linear-gradient(135deg,#450a0a,#991b1b,#f59e0b44);"></div>
+          <div class="proj-glow" style="background:radial-gradient(circle at center,rgba(245,158,11,0.3),transparent 70%);"></div>
+          <i class="bi bi-lightning-charge-fill proj-icon-big"></i>
+          <span class="proj-num">PROJECT 04</span>
+          <span class="proj-badge" style="background:rgba(245,158,11,0.8);color:#1a1a1a;">Research</span>
+        </div>
+        <div class="proj-body">
+          <h5>Project E-Commerce — Satishkumar</h5>
+          <p></p>
+          <div class="proj-tags">
+            <span class="ptag">project</span><span class="ptag">Materials</span><span class="ptag">Testing</span>
+          </div>
+          <div class="proj-links">
+            <a href="https://github.com/satishzp/TV.git" class="btn-sm-code" target="_blank"><i class="bi bi-github"></i> Source Code</a>
+            <a href="https://satishzp.github.io/TV/" class="btn-sm-live" target="_blank"><i class="bi bi-box-arrow-up-right"></i> Live Demo</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- AI ASSISTANT -->
+<section id="ai-section">
+  <div class="container">
+    <div class="ai-wrapper">
+      <div class="reveal">
+        <div class="sec-eye"><i class="bi bi-robot"></i> AI Powered</div>
+        <h2 class="sec-title">Chat With My <span>AI Assistant</span></h2>
+        <div class="sec-line"></div>
+        <p style="color:var(--muted);line-height:1.8;font-size:0.92rem;margin-bottom:1.5rem;">Ask my AI assistant anything about my projects, skills, education, or engineering knowledge. It's powered by Claude AI and knows everything about my profile.</p>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;align-items:center;gap:12px;padding:14px;background:rgba(124,58,237,0.06);border:1px solid rgba(124,58,237,0.15);border-radius:12px;">
+            <i class="bi bi-check-circle-fill" style="color:var(--green);font-size:1.1rem;"></i>
+            <span style="font-size:0.85rem;color:var(--text);">Ask about my mechanical engineering skills</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:14px;background:rgba(6,182,212,0.06);border:1px solid rgba(6,182,212,0.15);border-radius:12px;">
+            <i class="bi bi-check-circle-fill" style="color:var(--green);font-size:1.1rem;"></i>
+            <span style="font-size:0.85rem;color:var(--text);">Explore my project details &amp; technologies</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:14px;background:rgba(245,158,11,0.06);border:1px solid rgba(245,158,11,0.15);border-radius:12px;">
+            <i class="bi bi-check-circle-fill" style="color:var(--green);font-size:1.1rem;"></i>
+            <span style="font-size:0.85rem;color:var(--text);">Get my contact info &amp; hiring details</span>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="ai-chat-box glass">
+          <div class="chat-header">
+            <div class="ai-avatar-icon"><i class="bi bi-robot"></i></div>
+            <div class="chat-header-info">
+              <h6>Satish's AI Assistant</h6>
+              <p>Online &amp; Ready</p>
+            </div>
+          </div>
+          <div class="chat-msgs" id="chatMsgs">
+            <div class="msg bot">👋 Hi! I'm Satishkumar's AI assistant. Ask me anything about his mechanical engineering background, projects, or skills!</div>
+          </div>
+          <div class="quick-btns">
+            <button class="qbtn" onclick="quickAsk('Tell me about Satishkumar')">About Satish</button>
+            <button class="qbtn" onclick="quickAsk('What projects has he done?')">His Projects</button>
+            <button class="qbtn" onclick="quickAsk('What are his technical skills?')">His Skills</button>
+            <button class="qbtn" onclick="quickAsk('How can I hire Satishkumar?')">Hire Him</button>
+          </div>
+          <div class="chat-input-row">
+            <input class="chat-input" id="chatInput" type="text" placeholder="Ask about Satishkumar..." onkeydown="if(event.key==='Enter')sendMsg()"/>
+            <button class="chat-send" id="sendBtn" onclick="sendMsg()"><i class="bi bi-send-fill"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="sec-eye" style="justify-content:center;"><i class="bi bi-envelope-fill"></i> Contact</div>
+      <h2 class="sec-title">Let's <span>Connect</span></h2>
+      <div class="sec-line mx-auto"></div>
+      <p style="color:var(--muted);max-width:420px;margin:0 auto;font-size:0.9rem;">Open to full-time roles, internships &amp; collaborations. Let's build something great.</p>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-card glass">
+        <div class="c-icon"><i class="bi bi-envelope-fill"></i></div>
+        <h6>Email</h6>
+        <p>satishkumar@email.com</p>
+      </div>
+      <div class="contact-card glass">
+        <div class="c-icon" style="background:rgba(6,182,212,0.12);color:var(--accent2);border-color:rgba(6,182,212,0.2);"><i class="bi bi-telephone-fill"></i></div>
+        <h6>Phone</h6>
+        <p>+91 6360799244</p>
+      </div>
+      <div class="contact-card glass">
+        <div class="c-icon" style="background:rgba(245,158,11,0.12);color:var(--accent3);border-color:rgba(245,158,11,0.2);"><i class="bi bi-linkedin"></i></div>
+        <h6>LinkedIn</h6>
+        <p>linkedin.com/in/satishkumar</p>
+      </div>
+      <div class="contact-card glass">
+        <div class="c-icon" style="background:rgba(236,72,153,0.12);color:var(--pink);border-color:rgba(236,72,153,0.2);"><i class="bi bi-github"></i></div>
+        <h6>GitHub</h6>
+        <p>github.com/satishkumar</p>
+      </div>
+    </div>
+    <div class="contact-form glass reveal" style="margin-top:2rem;padding:2rem;border-radius:20px;">
+      <h3 style="font-family:'Space Grotesk';font-weight:700;margin-bottom:1.5rem;color:var(--text);">Send a Message</h3>
+      <div class="form-row">
+        <input class="inp" type="text" placeholder="Your Name"/>
+        <input class="inp" type="email" placeholder="Your Email"/>
+      </div>
+      <input class="inp" type="text" placeholder="Subject" style="margin-bottom:1rem;"/>
+      <textarea class="inp" placeholder="Your message..."></textarea>
+      <button class="btn-glow" style="margin-top:1rem;border:none;cursor:pointer;" onclick="alert('Message sent! Satishkumar will get back to you soon.')"><i class="bi bi-send-fill"></i> Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">SK.dev</div>
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-copy">© 2025 Satishkumar · BE Mechanical · VTU · Bidar</div>
+  </div>
+</footer>
+
+<!-- Scroll Top -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="bi bi-arrow-up"></i></button>
+
+<!-- Three.js -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script>
+// ══════════════════════════════════════
+// THREE.JS PARTICLE BACKGROUND
+// ══════════════════════════════════════
+(function(){
+  const canvas = document.getElementById('bg-canvas');
+  const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.setSize(window.innerWidth,window.innerHeight);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(75,window.innerWidth/window.innerHeight,0.1,1000);
+  camera.position.z = 30;
+
+  // PARTICLES
+  const count = 2000;
+  const geo = new THREE.BufferGeometry();
+  const pos = new Float32Array(count*3);
+  for(let i=0;i<count*3;i++) pos[i]=(Math.random()-0.5)*120;
+  geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const mat = new THREE.PointsMaterial({size:0.12,color:0x7c3aed,transparent:true,opacity:0.6,sizeAttenuation:true});
+  const particles = new THREE.Points(geo,mat);
+  scene.add(particles);
+
+  // WIREFRAME SPHERE
+  const sGeo = new THREE.IcosahedronGeometry(12,1);
+  const sMat = new THREE.MeshBasicMaterial({color:0x7c3aed,wireframe:true,transparent:true,opacity:0.04});
+  const sphere = new THREE.Mesh(sGeo,sMat);
+  scene.add(sphere);
+
+  // TORUS
+  const tGeo = new THREE.TorusGeometry(20,0.2,6,60);
+  const tMat = new THREE.MeshBasicMaterial({color:0x06b6d4,transparent:true,opacity:0.08});
+  const torus = new THREE.Mesh(tGeo,tMat);
+  torus.rotation.x = Math.PI/3;
+  scene.add(torus);
+
+  let mx=0,my=0;
+  document.addEventListener('mousemove',e=>{mx=(e.clientX/window.innerWidth-0.5)*2;my=(e.clientY/window.innerHeight-0.5)*2;});
+
+  function animate(){
+    requestAnimationFrame(animate);
+    const t=Date.now()*0.0003;
+    particles.rotation.y=t*0.1;
+    particles.rotation.x=t*0.05;
+    sphere.rotation.y=t*0.15;
+    sphere.rotation.x=t*0.08;
+    torus.rotation.z=t*0.2;
+    camera.position.x+=(mx*3-camera.position.x)*0.05;
+    camera.position.y+=(-my*2-camera.position.y)*0.05;
+    camera.lookAt(scene.position);
+    renderer.render(scene,camera);
+  }
+  animate();
+
+  window.addEventListener('resize',()=>{
+    camera.aspect=window.innerWidth/window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth,window.innerHeight);
+  });
+})();
+
+// ══════════════════════════════════════
+// CUSTOM CURSOR
+// ══════════════════════════════════════
+const cursor=document.getElementById('cursor');
+const trail=document.getElementById('cursorTrail');
+let tx=0,ty=0,cx=0,cy=0;
+document.addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;cursor.style.left=tx-6+'px';cursor.style.top=ty-6+'px';});
+function animTrail(){cx+=(tx-cx)*0.12;cy+=(ty-cy)*0.12;trail.style.left=cx-18+'px';trail.style.top=cy-18+'px';requestAnimationFrame(animTrail);}
+animTrail();
+document.querySelectorAll('a,button,.qbtn,.stag,.comp-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.transform='scale(2)';trail.style.transform='scale(1.5)';});
+  el.addEventListener('mouseleave',()=>{cursor.style.transform='scale(1)';trail.style.transform='scale(1)';});
+});
+
+// ══════════════════════════════════════
+// NAVBAR SCROLL
+// ══════════════════════════════════════
+const navbar=document.getElementById('navbar');
+const scrollTop=document.getElementById('scrollTop');
+window.addEventListener('scroll',()=>{
+  navbar.classList.toggle('scrolled',window.scrollY>60);
+  scrollTop.classList.toggle('show',window.scrollY>300);
+});
+
+// HAMBURGER
+document.getElementById('hamburger').addEventListener('click',()=>{
+  document.getElementById('navLinks').classList.toggle('open');
+});
+document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>{
+  document.getElementById('navLinks').classList.remove('open');
+}));
+
+// ══════════════════════════════════════
+// SCROLL REVEAL
+// ══════════════════════════════════════
+const revealEls=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+},{threshold:0.12});
+revealEls.forEach(el=>obs.observe(el));
+
+// ══════════════════════════════════════
+// 3D TILT EFFECT
+// ══════════════════════════════════════
+document.querySelectorAll('.tilt-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-0.5;
+    const y=(e.clientY-r.top)/r.height-0.5;
+    card.style.transform=`perspective(600px) rotateY(${x*14}deg) rotateX(${-y*14}deg) translateZ(6px)`;
+  });
+  card.addEventListener('mouseleave',()=>{card.style.transform='';});
+});
+
+// ══════════════════════════════════════
+// AI CHAT
+// ══════════════════════════════════════
+const SYSTEM_PROMPT=`You are an AI assistant for Satishkumar's portfolio website. Here is his profile:
+
+Name: Satishkumar
+Location: Bidar, Karnataka, India
+Education: BE in Mechanical Engineering from Impact College of Engineering & Management, affiliated to Visvesvaraya Technological University (VTU), Belagavi.
+Skills: AutoCAD, SolidWorks, CATIA V5, ANSYS, NX CAD, Pro/E Creo, Machine Design, Thermodynamics, Fluid Mechanics, Manufacturing Processes, FEM/FEA Analysis, Kinematics, CNC Machining, Casting, Welding.
+Projects: 4 mechanical engineering projects (design, thermal analysis, manufacturing, research) - each with source code and live demo links.
+Available for: Full-time mechanical engineering roles, internships, and collaborations.
+Contact: email satishkumar@email.com, LinkedIn and GitHub: satishkumar.
+
+Answer questions about Satishkumar in a friendly, professional way. Keep responses concise (2-4 sentences max). If asked for contact info, provide it. Speak positively about his skills and readiness for employment.`;
+
+async function callAI(userMsg){
+  const resp=await fetch("https://api.anthropic.com/v1/messages",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+      model:"claude-sonnet-4-6",
+      max_tokens:1000,
+      system:SYSTEM_PROMPT,
+      messages:[{role:"user",content:userMsg}]
+    })
+  });
+  const data=await resp.json();
+  return data.content?.[0]?.text||"I'm sorry, I couldn't process that right now. Please try again!";
+}
+
+function addMsg(text,type){
+  const msgs=document.getElementById('chatMsgs');
+  const div=document.createElement('div');
+  div.className='msg '+type;
+  div.textContent=text;
+  msgs.appendChild(div);
+  msgs.scrollTop=msgs.scrollHeight;
+  return div;
+}
+
+async function sendMsg(){
+  const input=document.getElementById('chatInput');
+  const btn=document.getElementById('sendBtn');
+  const text=input.value.trim();
+  if(!text)return;
+  input.value='';
+  addMsg(text,'user');
+  btn.disabled=true;
+  const loading=addMsg('Thinking...','bot loading');
+  try{
+    const reply=await callAI(text);
+    loading.remove();
+    addMsg(reply,'bot');
+  }catch(e){
+    loading.remove();
+    addMsg('Connection error. Please try again!','bot');
+  }
+  btn.disabled=false;
+  input.focus();
+}
+
+function quickAsk(q){
+  document.getElementById('chatInput').value=q;
+  sendMsg();
+}
+
+// TYPING ANIMATION hero h1
+(function(){
+  const el=document.querySelector('.hero h1 .line2');
+  if(!el)return;
+  const words=['MECHANICAL\nENGINEER','MACHINE\nDESIGNER','3D CAD\nSPECIALIST','FEA\nANALYST'];
+  let wi=0,ci=0,del=false;
+  function type(){
+    const word=words[wi];
+    if(!del){
+      el.innerHTML=word.substring(0,ci+1).replace('\n','<br>');
+      ci++;
+      if(ci===word.length){del=true;setTimeout(type,1800);return;}
+    }else{
+      el.innerHTML=word.substring(0,ci-1).replace('\n','<br>');
+      ci--;
+      if(ci===0){del=false;wi=(wi+1)%words.length;}
+    }
+    setTimeout(type,del?60:90);
+  }
+  type();
+})();
+</script>
+</body>
+</html>
